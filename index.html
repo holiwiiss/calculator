@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="./index.css" />
+</head>
+<body>
+    <section class="calculator">
+        <div class="calculator-display">
+            
+            <h2 id="total-number">hula hula</h2>
+            <h1 id="actual-operation">0</h1>
+            
+        </div>
+        
+        <div class="calculator-btn">
+
+            <div class="buttons-row">
+                <button onclick="resetOperation()">AC</button>
+                <button>+-</button>
+                <button>%</button>
+                <button onclick="getSimbol('/', this.textContent)">/</button>
+            </div>
+
+            <div class="buttons-row">
+                <button onclick="getNumber(this.textContent)">7</button>
+                <button onclick="getNumber(this.textContent)">8</button>
+                <button onclick="getNumber(this.textContent)">9</button>
+                <button onclick="getSimbol('*', this.textContent)">X</button>
+            </div>
+
+            <div class="buttons-row">
+                <button onclick="getNumber(this.textContent)">4</button>
+                <button onclick="getNumber(this.textContent)">5</button>
+                <button onclick="getNumber(this.textContent)">6</button>
+                <button>-</button>
+            </div>
+
+            <div class="buttons-row">
+                <button onclick="getNumber(this.textContent)">1</button>
+                <button onclick="getNumber(this.textContent)">2</button>
+                <button onclick="getNumber(this.textContent)">3</button>
+                <button>+</button>
+            </div>
+
+            <div class="buttons-row">
+                <button onclick="getNumber(this.textContent)">0</button>
+                <button>.</button>
+                <button onclick="calculateTotal()">=</button>
+            </div>
+        </div>
+    </section>
+
+</body>
+<script src="https://unpkg.com/mathjs@11/lib/browser/math.js"></script>
+<script src="./index.js"></script>
+</html>
