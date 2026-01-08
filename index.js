@@ -1,75 +1,78 @@
 const txtResult = document.querySelector('#actual-operation');
-const txtOperation = document.querySelector('#total-number');
+const txtOperation = document.querySelector('#all-operation-memory');
 const arrayOperation = [] //Array de numeros INT y simbolos STRING
-const arrayTxtUx = []
+const arrayDisplay = []
+let isNumberComplete = true
+let isCalculated = false
 
 function renderTxtValue(){
 
-    if(arrayTxtUx.length ===0){
+    if(arrayDisplay.length ===0){
         txtResult.textContent = '0'
-    }else{
-        txtResult.textContent = ''
-        arrayTxtUx.forEach(function(element, index) {
-            if(element === "*"){
-                txtResult.textContent += 'x'
-            }else if(element === '.'){
-                txtResult.textContent += ','
-            }else{
-                txtResult.textContent += element
-            }
-        });
-        
+        return 
     }
+
+    txtResult.textContent = getTxtDisplay()
+
 }
 
-// para resetear los calculos vacío ambos arrays
+//recorrer el arrayDisplay para mostrarlo
+function getTxtDisplay(){
+    let operation = ''
+    arrayDisplay.forEach(function(element, index) {
+            if(element === "*"){
+                operation += 'x'
+            }else if(element === '.'){
+                operation += ','
+            }else{
+                operation += element
+            }
+    });
+    return operation
+}
+
+// para resetear todo
 function resetOperation(){
 
+    txtOperation.textContent = ''
     arrayOperation.length = 0
-    arrayTxtUx.length = 0
+    arrayDisplay.length = 0
+    isNumberComplete = true
+    isCalculated = false
 
     renderTxtValue()
 }
 
 function getNumber(number){
+    txtOperation.textContent = ''
 
     let completeNumber = ''
     const getLastNumber = arrayOperation.length-1
-    const getLastNumber2 = arrayTxtUx.length-1
-
-    if(isCalculated){
-        resetOperation()
-        isCalculated = false
-    }
+    const getLastNumber2 = arrayDisplay.length-1
 
     if(arrayOperation.length > 0 && typeof arrayOperation[getLastNumber] === 'number'){
         if(!isNumberComplete){
             isNumberComplete = true
             completeNumber = arrayOperation[getLastNumber] + number/10
             arrayOperation[getLastNumber] =completeNumber
-            arrayTxtUx[getLastNumber2] = `${completeNumber}`
+            arrayDisplay[getLastNumber2] = `${completeNumber}`
             renderTxtValue()
             return
         }
         completeNumber = `${arrayOperation[getLastNumber]}` + number
         arrayOperation[getLastNumber] = parseFloat(completeNumber, 10)
-        arrayTxtUx[getLastNumber2] = completeNumber
+        arrayDisplay[getLastNumber2] = completeNumber
         
     }else{
         arrayOperation.push(parseInt(number,10))
-        arrayTxtUx.push(number)
+        arrayDisplay.push(number)
     }
 
-    console.log('calculos internos ')
-    console.log(arrayOperation)
-    console.log('ux ')
-    console.log(arrayTxtUx)
-
     renderTxtValue()
-
 }
 
-function getSimbol(simbol){
+function getSymbol(simbol){
+    txtOperation.textContent = ''
 
     if(!isNumberComplete){
         return
@@ -77,54 +80,56 @@ function getSimbol(simbol){
 
     if(typeof arrayOperation[arrayOperation.length-1] === 'number'){
         arrayOperation.push(simbol)
-        arrayTxtUx.push(simbol)
+        arrayDisplay.push(simbol)
         console.log('ha entrado')
     }else{
         arrayOperation[arrayOperation.length-1] = simbol
-        arrayTxtUx[arrayTxtUx.length-1] = simbol
+        arrayDisplay[arrayDisplay.length-1] = simbol
         console.log('nanai')
     }
-    console.log('calculos internos ')
-    console.log(arrayOperation)
-    console.log('ux ')
-    console.log(arrayTxtUx)
+    
     renderTxtValue()
 }
 
 function changeSignus(){
+    txtOperation.textContent = ''
+
     arrayOperation[arrayOperation.length-1] = arrayOperation[arrayOperation.length-1] * (-1)
 
     if(arrayOperation[arrayOperation.length-1]<0){
-        arrayTxtUx[arrayTxtUx.length-1] = `(${arrayOperation[arrayOperation.length-1]})`
+        arrayDisplay[arrayDisplay.length-1] = `(${arrayOperation[arrayOperation.length-1]})`
     }else{
-        arrayTxtUx[arrayTxtUx.length-1] = `${arrayOperation[arrayOperation.length-1]}`
+        arrayDisplay[arrayDisplay.length-1] = `${arrayOperation[arrayOperation.length-1]}`
     }
-    
-    console.log(arrayOperation)
-    console.log(arrayTxtUx)
 
     renderTxtValue()
+
 }
 
 function calculatePercentaje(){
+    txtOperation.textContent = ''
+
     if(typeof arrayOperation[arrayOperation.length-1] === 'string'){
         return
     }
-    arrayTxtUx.push('%')
+    if(arrayDisplay[arrayDisplay.length-1].includes('%')){
+        arrayDisplay[arrayDisplay.length-1] = `${arrayDisplay[arrayDisplay.length-1]})%`
+    }else{
+        arrayDisplay.push('%')
+    }
+    
     if(arrayOperation.length ===1){
         arrayOperation[arrayOperation.length-1] = arrayOperation[arrayOperation.length-1]/100
     }else{
         arrayOperation[arrayOperation.length-1] = (arrayOperation[arrayOperation.length-1]/100)* arrayOperation[arrayOperation.length-3]
     }
 
-    console.log(arrayOperation)
-    console.log(arrayTxtUx)
     renderTxtValue()
 }
 
-// hacer algo porque puedo poner dos comas
-let isNumberComplete = true
 function putComa(){
+    
+    txtOperation.textContent = ''
 
     if(!isNumberComplete){
         return
@@ -134,20 +139,13 @@ function putComa(){
 
     if(typeof arrayOperation[arrayOperation.length-1] === 'string'){
         arrayOperation.push(0)
-        arrayTxtUx.push('0,')
+        arrayDisplay.push('0,')
     }
 
-    console.log(arrayOperation)
-    console.log(arrayTxtUx)
     renderTxtValue()
 }
 
-
-let isCalculated = false
-
 function calculateTotal(){
-
-    isCalculated = true
 
     let total = ''
     for( i = 0; i<arrayOperation.length; i++){
@@ -155,26 +153,11 @@ function calculateTotal(){
     }
 
     const totaloperation  = math.evaluate(total)
-    //txtOperation.textContent = stringOperation
-    console.log(totaloperation)
-
-    //stringOperation = totaloperation.toString()
-    //console.log(total)
-    txtOperation.textContent = recorrerTextUX()
-    arrayTxtUx.length = 0
-    arrayTxtUx.push(totaloperation)
+    
+    txtOperation.textContent = getTxtDisplay()
+    arrayDisplay.length = 0
+    arrayDisplay.push(totaloperation)
 
     renderTxtValue()
 }
 
-function recorrerTextUX(){
-    let palabra = ''
-    arrayTxtUx.forEach(function(element, index) {
-            if(element === "*"){
-                palabra += 'x'
-            }else{
-                palabra+= element
-            }
-    });
-    return palabra
-}
