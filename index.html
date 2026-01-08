@@ -10,7 +10,7 @@
     <section class="calculator">
         <div class="calculator-display">
             
-            <h2 id="total-number">hula hula</h2>
+            <h2 id="total-number"></h2>
             <h1 id="actual-operation">0</h1>
             
         </div>
@@ -18,37 +18,41 @@
         <div class="calculator-btn">
 
             <div class="buttons-row">
-                <button onclick="resetOperation()">AC</button>
-                <button>+-</button>
-                <button>%</button>
-                <button onclick="getSimbol('/', this.textContent)">/</button>
+                <button onclick="resetOperation()" class="btn-ac">AC</button>
+                <button onclick="changeSignus()" class="btn-operation">+-</button>
+                <button onclick="calculatePercentaje()" class="btn-operation">%</button>
+                <button onclick="getSimbol('/')" class="btn-operation">/</button>
             </div>
 
             <div class="buttons-row">
-                <button onclick="getNumber(this.textContent)">7</button>
-                <button onclick="getNumber(this.textContent)">8</button>
-                <button onclick="getNumber(this.textContent)">9</button>
-                <button onclick="getSimbol('*', this.textContent)">X</button>
+                <button onclick="getNumber(this.textContent)" class="btn-number">7</button>
+                <button onclick="getNumber(this.textContent)" class="btn-number">8</button>
+                <button onclick="getNumber(this.textContent)" class="btn-number">9</button>
+                <button onclick="getSimbol('*')" class="btn-operation">X</button>
             </div>
 
             <div class="buttons-row">
-                <button onclick="getNumber(this.textContent)">4</button>
-                <button onclick="getNumber(this.textContent)">5</button>
-                <button onclick="getNumber(this.textContent)">6</button>
-                <button>-</button>
+                <button onclick="getNumber(this.textContent)" class="btn-number">4</button>
+                <button onclick="getNumber(this.textContent)" class="btn-number">5</button>
+                <button onclick="getNumber(this.textContent)" class="btn-number">6</button>
+                <button onclick="getSimbol('-')" class="btn-operation">-</button>
             </div>
 
             <div class="buttons-row">
-                <button onclick="getNumber(this.textContent)">1</button>
-                <button onclick="getNumber(this.textContent)">2</button>
-                <button onclick="getNumber(this.textContent)">3</button>
-                <button>+</button>
+                <button onclick="getNumber(this.textContent)" class="btn-number">1</button>
+                <button onclick="getNumber(this.textContent)" class="btn-number">2</button>
+                <button onclick="getNumber(this.textContent)" class="btn-number">3</button>
+                <button onclick="getSimbol('+')" class="btn-operation">+</button>
             </div>
 
             <div class="buttons-row">
-                <button onclick="getNumber(this.textContent)">0</button>
-                <button>.</button>
-                <button onclick="calculateTotal()">=</button>
+                <div class="btn-normal-width">
+                <button onclick="getNumber(this.textContent)" class="btn-number">0</button>
+                <button onclick="putComa()" class="btn-number">,</button>
+                </div>
+                <div class="btn-width-50">
+                <button onclick="calculateTotal()" class="btn-operation">=</button>
+                </div>
             </div>
         </div>
     </section>
