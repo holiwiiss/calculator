@@ -21,6 +21,7 @@ body{
     width: 40%;
     border-radius: 20px;
     background-color: #faf6f4;
+    transition: width 0.3s ease, height 0.3s ease;
 }
 
 .calculator-display{
@@ -89,6 +90,7 @@ button{
     font-family: 'Montserrat', Times, serif;
     font-weight: 600;
     font-size: 20px;
+    transition: height 0.3s ease;
 }
 
 .btn-number{
@@ -118,7 +120,7 @@ button{
     cursor:pointer;
 }
 
-@media (width <= 800px) {
+@media (width <= 1000px) {
     .calculator{
         width: 70%;
     }

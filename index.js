@@ -44,6 +44,12 @@ function resetOperation(){
 }
 
 function getNumber(number){
+
+    if(isCalculated){
+        isCalculated = false
+        resetOperation()
+    }
+
     txtOperation.textContent = ''
 
     let completeNumber = ''
@@ -72,6 +78,10 @@ function getNumber(number){
 }
 
 function getSymbol(simbol){
+    if(isCalculated){
+        isCalculated= false
+    }
+
     txtOperation.textContent = ''
 
     if(!isNumberComplete){
@@ -92,6 +102,12 @@ function getSymbol(simbol){
 }
 
 function changeSignus(){
+
+    if(isCalculated){
+        isCalculated= false
+    }
+
+
     txtOperation.textContent = ''
 
     arrayOperation[arrayOperation.length-1] = arrayOperation[arrayOperation.length-1] * (-1)
@@ -107,18 +123,24 @@ function changeSignus(){
 }
 
 function calculatePercentaje(){
+
+    if(isCalculated){
+        isCalculated= false
+    }
+
     txtOperation.textContent = ''
 
     if(typeof arrayOperation[arrayOperation.length-1] === 'string'){
         return
     }
+    console.log(arrayDisplay)
     if(arrayDisplay[arrayDisplay.length-1].includes('%')){
         arrayDisplay[arrayDisplay.length-1] = `${arrayDisplay[arrayDisplay.length-1]})%`
     }else{
         arrayDisplay.push('%')
     }
-    
-    if(arrayOperation.length ===1){
+    console.log(arrayOperation)
+    if(arrayOperation.length <= 1){
         arrayOperation[arrayOperation.length-1] = arrayOperation[arrayOperation.length-1]/100
     }else{
         arrayOperation[arrayOperation.length-1] = (arrayOperation[arrayOperation.length-1]/100)* arrayOperation[arrayOperation.length-3]
@@ -128,6 +150,11 @@ function calculatePercentaje(){
 }
 
 function putComa(){
+
+    if(isCalculated){
+        isCalculated = false
+        resetOperation()
+    }
     
     txtOperation.textContent = ''
 
@@ -137,15 +164,16 @@ function putComa(){
 
     isNumberComplete = false
 
-    if(typeof arrayOperation[arrayOperation.length-1] === 'string'){
+    if(typeof arrayOperation[arrayOperation.length-1] === 'string' || arrayOperation.length === 0){
         arrayOperation.push(0)
-        arrayDisplay.push('0,')
+        arrayDisplay.push('0.')
     }
 
     renderTxtValue()
 }
 
 function calculateTotal(){
+    isCalculated = true
 
     let total = ''
     for( i = 0; i<arrayOperation.length; i++){
@@ -155,8 +183,12 @@ function calculateTotal(){
     const totaloperation  = math.evaluate(total)
     
     txtOperation.textContent = getTxtDisplay()
+
+    arrayOperation.length= 0
+    arrayOperation.push(totaloperation)
+
     arrayDisplay.length = 0
-    arrayDisplay.push(totaloperation)
+    arrayDisplay.push(totaloperation.toString())
 
     renderTxtValue()
 }
